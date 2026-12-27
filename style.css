@@ -1,0 +1,167 @@
+:root {
+  --bg: #eef1f6;
+  --card: #ffffff;
+  --ink: #171d33;
+  --soft: #59617a;
+  --line: #cfd5e2;
+  --accent: #2b46d4;
+  --on-accent: #ffffff;
+  --knew: #0f7f68;
+  --missed: #c13a4f;
+  --headword: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12162a;
+    --card: #1c2240;
+    --ink: #e8ebf6;
+    --soft: #a2aac6;
+    --line: #363e63;
+    --accent: #93a5ff;
+    --on-accent: #12162a;
+    --knew: #4fc7aa;
+    --missed: #ff8b9a;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  min-height: 100dvh;
+  padding: 0 1.25rem 5rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+h1 { margin: 0; font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { margin: 2.5rem 0 0.75rem; font-size: 1.05rem; }
+p { margin: 0.5rem 0; }
+a { color: var(--accent); }
+.soft { color: var(--soft); }
+.knew { color: var(--knew); }
+.missed { color: var(--missed); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main:focus, .face:focus { outline: none; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0 2rem; }
+header a { color: inherit; text-decoration: none; }
+.brand { font-weight: 700; }
+nav { display: flex; gap: 1.25rem; }
+nav a { padding: 0.35rem 0; color: var(--soft); border-bottom: 2px solid transparent; }
+nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+#warning { margin: 0 0 1.5rem; padding: 0.75rem 1rem; border: 1px solid var(--missed); border-radius: 8px; background: var(--card); }
+
+button, .button {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button:hover, .button:hover { border-color: var(--accent); }
+.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.primary:hover { filter: brightness(1.08); }
+button:disabled { opacity: 0.5; cursor: default; }
+.quiet { border-color: transparent; background: none; color: var(--soft); font-weight: 400; }
+kbd { font: inherit; font-size: 0.8rem; font-weight: 400; opacity: 0.75; }
+@media (hover: none) { kbd { display: none; } }
+
+/* One tick per word in the round. A round is over when every tick is filled. */
+.ticks { display: flex; gap: 2px; height: 1rem; }
+.ticks.dense { gap: 0; }
+.ticks i { flex: 1; min-width: 0; background: var(--line); }
+.ticks:not(.dense) i { border-radius: 1px; }
+.ticks .t-knew { background: var(--knew); }
+.ticks .t-missed { background: var(--missed); }
+.ticks .t-now { background: var(--accent); }
+
+.lists { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.lists li { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.lists .info { flex: 1; min-width: 0; }
+.lists h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.lists p { margin: 0.1rem 0 0; }
+.lists .ticks { height: 0.4rem; margin-top: 0.6rem; }
+.lists .actions { display: flex; gap: 0.25rem; }
+@media (max-width: 34rem) {
+  .lists li { flex-wrap: wrap; }
+  .lists .info { flex-basis: 100%; }
+}
+.empty { padding: 1.25rem; border: 1px dashed var(--line); border-radius: 8px; }
+.heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+
+.face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(22rem, 50dvh);
+  margin: 1.25rem 0;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: center;
+}
+.word { margin: 0; font-family: var(--headword); font-size: clamp(2.2rem, 9vw, 4rem); line-height: 1.1; overflow-wrap: anywhere; }
+.meaning { max-width: 32rem; margin: 1.25rem 0 0; font-size: 1.25rem; white-space: pre-line; overflow-wrap: anywhere; }
+.choices { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.75rem; }
+.choices button { min-height: 3.5rem; }
+.choices .missed { border-color: var(--missed); }
+.choices .knew { border-color: var(--knew); }
+
+.missed-words { margin: 0 0 2rem; }
+.missed-words div { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.missed-words dt { font-family: var(--headword); font-size: 1.2rem; overflow-wrap: anywhere; }
+.missed-words dd { margin: 0; color: var(--soft); overflow-wrap: anywhere; }
+
+form label { display: block; margin: 1.5rem 0 0.4rem; font-weight: 600; }
+input, textarea, select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+input[type="file"] { padding: 0.5rem; }
+textarea { min-height: 11rem; resize: vertical; }
+select { width: auto; max-width: 100%; min-height: 2.75rem; }
+.form-actions { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+th { color: var(--soft); font-size: 0.9rem; font-weight: 400; white-space: nowrap; }
+td { font-variant-numeric: tabular-nums; }
+td:first-child { min-width: 8rem; font-weight: 600; overflow-wrap: anywhere; }
+td.when { white-space: nowrap; }
+.after-table { display: flex; justify-content: space-between; margin-top: 1rem; }
+
+#toast {
+  position: fixed;
+  inset: auto 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  overflow-wrap: anywhere;
+}
+#toast:empty { display: none; }
+#toast button { border-color: currentColor; background: none; color: inherit; }
